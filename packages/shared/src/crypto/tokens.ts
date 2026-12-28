@@ -1,5 +1,5 @@
 // JWT token utilities (RS256)
-import { createSign, createVerify, randomBytes } from 'crypto';
+import { createHash, createSign, createVerify, generateKeyPairSync, randomBytes } from 'crypto';
 
 export interface KeyPair {
   privateKey: string;
@@ -7,7 +7,7 @@ export interface KeyPair {
 }
 
 export function generateKeyPair(): KeyPair {
-  const { publicKey, privateKey } = require('crypto').generateKeyPairSync('rsa', {
+  const { publicKey, privateKey } = generateKeyPairSync('rsa', {
     modulusLength: 2048,
     publicKeyEncoding: { type: 'spki', format: 'pem' },
     privateKeyEncoding: { type: 'pkcs8', format: 'pem' }
@@ -49,7 +49,7 @@ export function createRefreshToken(): string {
 }
 
 export function hashRefreshToken(token: string): string {
-  return require('crypto').createHash('sha256').update(token).digest('hex');
+  return createHash('sha256').update(token).digest('hex');
 }
 
 function parseDuration(s: string): number {
