@@ -1,5 +1,8 @@
 # OpenCode Mobile (Español)
 
+> **Proyecto no oficial.** No está afiliado ni respaldado por el equipo de OpenCode.
+
+
 Controla **OpenCode** que se ejecuta en tu PC desde tu teléfono, en tu **red local**, sin configurar servidores ni escribir comandos complicados.
 
 ## Cómo funciona
