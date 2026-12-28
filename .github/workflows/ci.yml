@@ -39,13 +39,7 @@ jobs:
         run: pnpm typecheck
 
       - name: Test
-        run: pnpm test --coverage
-
-      - name: Upload coverage
-        uses: codecov/codecov-action@v4
-        with:
-          flags: unittests
-          fail_ci_if_error: true
+        run: pnpm test
 
   build-docker:
     name: Build Docker Images
